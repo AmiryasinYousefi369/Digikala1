@@ -2660,8 +2660,101 @@
           <img src="./images/svg/logo.svg" alt="" />
 
           <div class="footer-icon-right">
-            <p><a href="#">باز گشت به بالا</a></p>
+            <p>
+              <a href="#" class="back-to-top">
+                <span class="arrow">↑</span>
+                <span class="text">باز گشت به بالا</span>
+              </a>
+            </p>
           </div>
+          <style>
+            /* --- دکمه پایه --- */
+            .back-to-top {
+              position: relative;
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              padding: 12px 22px;
+              color: #fff;
+              text-decoration: none;
+              font-weight: 600;
+              font-size: 15px;
+              border-radius: 50px;
+              background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+              overflow: hidden;
+              transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                          box-shadow 0.4s ease;
+              box-shadow: 0 6px 18px rgba(37, 117, 252, 0.35);
+              isolation: isolate;
+            }
+            
+            /* --- نور درخشان که از چپ به راست رد می‌شود --- */
+            .back-to-top::before {
+              content: "";
+              position: absolute;
+              top: 0;
+              left: -150%;
+              width: 80%;
+              height: 100%;
+              background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.55),
+                transparent
+              );
+              transform: skewX(-25deg);
+              transition: left 0.6s ease;
+              z-index: -1;
+            }
+            
+            /* --- هاله گرادیانی پشت دکمه --- */
+            .back-to-top::after {
+              content: "";
+              position: absolute;
+              inset: 0;
+              border-radius: inherit;
+              background: linear-gradient(135deg, #2575fc, #6a11cb);
+              opacity: 0;
+              filter: blur(18px);
+              transition: opacity 0.4s ease;
+              z-index: -2;
+            }
+            
+            /* --- هاور --- */
+            .back-to-top:hover {
+              transform: translateY(-6px) scale(1.04);
+              box-shadow: 0 14px 30px rgba(106, 17, 203, 0.5);
+            }
+            
+            .back-to-top:hover::before {
+              left: 130%;
+            }
+            
+            .back-to-top:hover::after {
+              opacity: 0.9;
+            }
+            
+            /* --- انیمیشن فلش بالا رفتن --- */
+            .back-to-top .arrow {
+              display: inline-block;
+              font-size: 18px;
+              transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            
+            .back-to-top:hover .arrow {
+              animation: bounceUp 0.8s ease-in-out infinite;
+            }
+            
+            @keyframes bounceUp {
+              0%, 100% { transform: translateY(0); }
+              50%      { transform: translateY(-5px); }
+            }
+            
+            /* --- کلیک --- */
+            .back-to-top:active {
+              transform: translateY(-2px) scale(0.98);
+            }
+          </style>
         </div>
         <div class="number">
           <p>تلفن پشتیبانی ۶۱۹۳۰۰۰۰ - ۰۲۱</p>
@@ -2835,6 +2928,13 @@
           1024: { slidesPerView: 4 },
         },
       });
+        document.querySelector('.back-to-top').addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
     </script>
     <!-- #endregion -->
   </body>
